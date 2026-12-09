@@ -256,6 +256,7 @@
     .text-center { text-align: center; }
     .text-right { text-align: right; }
     .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
     .break-all { word-break: break-all; }
     .antialiased { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
     .select-none { user-select: none; -webkit-user-select: none; }
@@ -1083,58 +1084,44 @@
                 </button>
               </div>
 
-              <!-- Панель выбора стартовой лестницы или лифта и тумблеров отображения -->
-              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center bg-slate-50 rounded-xl p-3 border border-slate-200">
-                <!-- Точка старта: лестницы Л1–Л4 и лифты 1–2 -->
-                <div class="md:col-span-6 space-y-1.5">
-                  <div class="flex items-center justify-between">
-                    <label for="floor-stair-select" class="block text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
-                      Старт на этаже (лестница / лифт)
-                    </label>
-                    <span id="stair-helper-text" class="text-[11px] font-semibold text-slate-400">или клик на плане</span>
-                  </div>
-                  <div id="stair-buttons-grid" class="grid grid-cols-3 gap-1.5" role="group" aria-label="Быстрый выбор лестницы">
-                    <button id="btn-stair-L1" type="button" onclick="selectStairFromSvg('L1')" class="py-2 rounded-lg text-xs font-extrabold border transition bg-white border-slate-300 text-slate-700 hover:border-[#12484C]">Л1</button>
-                    <button id="btn-stair-L2" type="button" onclick="selectStairFromSvg('L2')" class="py-2 rounded-lg text-xs font-extrabold border transition bg-[#12484C] border-[#12484C] text-white shadow-xs">Л2</button>
-                    <button id="btn-stair-L3" type="button" onclick="selectStairFromSvg('L3')" class="py-2 rounded-lg text-xs font-extrabold border transition bg-white border-slate-300 text-slate-700 hover:border-[#12484C]">Л3</button>
-                    <button id="btn-stair-L4" type="button" onclick="selectStairFromSvg('L4')" class="hidden py-2 rounded-lg text-xs font-extrabold border transition bg-white border-slate-300 text-slate-700 hover:border-[#12484C]">Л4</button>
-                  </div>
-                  <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Быстрый выбор лифта">
-                    <button id="btn-stair-E1" type="button" onclick="selectStairFromSvg('E1')" class="py-2 px-2 rounded-lg text-xs font-extrabold border transition bg-white border-emerald-300 text-[#12484C] hover:border-[#12484C] flex items-center justify-center gap-1.5">
-                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
-                      </svg>
-                      <span>Лифт 1 (левое)</span>
-                    </button>
-                    <button id="btn-stair-E2" type="button" onclick="selectStairFromSvg('E2')" class="py-2 px-2 rounded-lg text-xs font-extrabold border transition bg-white border-emerald-300 text-[#12484C] hover:border-[#12484C] flex items-center justify-center gap-1.5">
-                      <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
-                      </svg>
-                      <span>Лифт 2 (правое)</span>
-                    </button>
-                  </div>
-                  <select id="floor-stair-select" class="sr-only" onchange="selectStairFromSvg(this.value)">
-                    <option value="L1">Лестница 1 (западная)</option>
-                    <option value="L2" selected>Лестница 2 (центральная)</option>
-                    <option value="L3">Лестница 3 (правое крыло)</option>
-                    <option value="L4">Лестница 4 (северная)</option>
-                    <option value="E1">Лифт 1 (левое крыло)</option>
-                    <option value="E2">Лифт 2 (правое крыло)</option>
-                  </select>
-                </div>
-
-                <!-- Тумблеры: Номера кабинетов / Только чистые стены -->
-                <div class="md:col-span-6 flex flex-wrap sm:flex-nowrap items-center gap-2 pt-1 md:pt-4">
-                  <label class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-white border border-slate-300 hover:border-[#12484C] cursor-pointer select-none transition">
-                    <input id="toggle-room-labels" type="checkbox" checked onchange="handleFloorVisualToggle('labels')" class="w-4 h-4 accent-[#12484C] rounded cursor-pointer">
-                    <span class="text-xs font-bold text-slate-800 leading-tight">Номера кабинетов</span>
+              <!-- Панель выбора стартовой лестницы или лифта -->
+              <div class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <label for="floor-stair-select" class="text-xs font-extrabold uppercase tracking-wider text-[#12484C]">
+                    Старт на этаже (лестница / лифт)
                   </label>
-
-                  <label class="flex-1 inline-flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg bg-white border border-slate-300 hover:border-black cursor-pointer select-none transition">
-                    <input id="toggle-pure-walls" type="checkbox" onchange="handleFloorVisualToggle('pure')" class="w-4 h-4 accent-black rounded cursor-pointer">
-                    <span class="text-xs font-bold text-slate-800 leading-tight">Только чистые стены</span>
-                  </label>
+                  <span id="stair-helper-text" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#12484C] bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-lg whitespace-nowrap shrink-0">
+                    или клик на плане
+                  </span>
                 </div>
+                <div id="stair-buttons-grid" class="grid grid-cols-3 gap-1.5" role="group" aria-label="Быстрый выбор лестницы">
+                  <button id="btn-stair-L1" type="button" onclick="selectStairFromSvg('L1')" class="py-2 rounded-lg text-xs font-extrabold border transition bg-white border-slate-300 text-slate-700 hover:border-[#12484C]">Л1</button>
+                  <button id="btn-stair-L2" type="button" onclick="selectStairFromSvg('L2')" class="py-2 rounded-lg text-xs font-extrabold border transition bg-[#12484C] border-[#12484C] text-white shadow-xs">Л2</button>
+                  <button id="btn-stair-L3" type="button" onclick="selectStairFromSvg('L3')" class="py-2 rounded-lg text-xs font-extrabold border transition bg-white border-slate-300 text-slate-700 hover:border-[#12484C]">Л3</button>
+                  <button id="btn-stair-L4" type="button" onclick="selectStairFromSvg('L4')" class="hidden py-2 rounded-lg text-xs font-extrabold border transition bg-white border-slate-300 text-slate-700 hover:border-[#12484C]">Л4</button>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5" role="group" aria-label="Быстрый выбор лифта">
+                  <button id="btn-stair-E1" type="button" onclick="selectStairFromSvg('E1')" class="py-2 px-2 rounded-lg text-xs font-extrabold border transition bg-white border-emerald-300 text-[#12484C] hover:border-[#12484C] flex items-center justify-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                    </svg>
+                    <span>Лифт 1 (левое)</span>
+                  </button>
+                  <button id="btn-stair-E2" type="button" onclick="selectStairFromSvg('E2')" class="py-2 px-2 rounded-lg text-xs font-extrabold border transition bg-white border-emerald-300 text-[#12484C] hover:border-[#12484C] flex items-center justify-center gap-1.5">
+                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M7 16V4m0 0L3 8m4-4l4 4m6 0v12m0 0l4-4m-4 4l-4-4"/>
+                    </svg>
+                    <span>Лифт 2 (правое)</span>
+                  </button>
+                </div>
+                <select id="floor-stair-select" class="sr-only" onchange="selectStairFromSvg(this.value)">
+                  <option value="L1">Лестница 1 (западная)</option>
+                  <option value="L2" selected>Лестница 2 (центральная)</option>
+                  <option value="L3">Лестница 3 (правое крыло)</option>
+                  <option value="L4">Лестница 4 (северная)</option>
+                  <option value="E1">Лифт 1 (левое крыло)</option>
+                  <option value="E2">Лифт 2 (правое крыло)</option>
+                </select>
               </div>
 
               <!-- ПОЭТАЖНЫЙ ХОЛСТ ГУК-3 (ЭТАЖИ 2–6) -->
@@ -2333,8 +2320,10 @@
       const floorData = GUK3_FLOORS[activeGuk3Floor];
       if (!floorData) return;
 
-      const showLabels = document.getElementById('toggle-room-labels').checked;
-      const pureWallsOnly = document.getElementById('toggle-pure-walls').checked;
+      const labelsEl = document.getElementById('toggle-room-labels');
+      const pureEl = document.getElementById('toggle-pure-walls');
+      const showLabels = labelsEl ? labelsEl.checked : true;
+      const pureWallsOnly = pureEl ? pureEl.checked : false;
       const stairId = activeGuk3Floor === 6 ? 'L1' : (activeGuk3Stair === 'L4' && activeGuk3Floor !== 5 ? 'L2' : activeGuk3Stair);
       const wallStroke = pureWallsOnly ? '#000000' : '#111827';
 
@@ -2644,10 +2633,10 @@
       if (helper) {
         if (isFloor6) {
           helper.textContent = 'На 6 эт. только Л1';
-          helper.className = 'text-[11px] font-bold text-[#861211]';
+          helper.className = 'inline-flex items-center gap-1.5 text-xs font-extrabold text-[#861211] bg-amber-50 border border-amber-300 px-2.5 py-1 rounded-lg whitespace-nowrap shrink-0';
         } else {
           helper.textContent = 'или клик на плане';
-          helper.className = 'text-[11px] font-semibold text-slate-400';
+          helper.className = 'inline-flex items-center gap-1.5 text-xs font-bold text-[#12484C] bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-lg whitespace-nowrap shrink-0';
         }
       }
 
@@ -2694,7 +2683,7 @@
     function handleFloorVisualToggle(source) {
       const pureCb = document.getElementById('toggle-pure-walls');
       const labelsCb = document.getElementById('toggle-room-labels');
-      if (source === 'labels' && labelsCb.checked && pureCb.checked) {
+      if (source === 'labels' && labelsCb && labelsCb.checked && pureCb && pureCb.checked) {
         pureCb.checked = false;
       }
       renderGuk3FloorPlan();
